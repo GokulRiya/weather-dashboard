@@ -1,0 +1,130 @@
+<div class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-5xl bg-white rounded-3xl shadow-2xl p-6 md:p-10">
+
+        <!-- Heading -->
+        <div class="text-center mb-8">
+
+            <h1 class="text-3xl md:text-5xl font-bold text-gray-800">
+                Weather Dashboard
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+                Search weather by city
+            </p>
+
+        </div>
+
+        <!-- Search -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-8">
+
+            <input type="text" [(ngModel)]="city" placeholder="Enter city name..."
+                (keyup.enter)="getWeather()"
+                class="flex-1 px-5 py-4 rounded-xl border border-gray-300 outline-none focus:ring-2 focus:ring-sky-500" />
+
+            <button (click)="getWeather()"
+                class="bg-sky-500 hover:bg-sky-600 text-white px-6 py-4 rounded-xl transition duration-300 font-semibold">
+                Search
+            </button>
+
+        </div>
+
+        <!-- Error Message -->
+        <div *ngIf="errorMessage" class="bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg mb-6">
+            {{ errorMessage }}
+        </div>
+
+        <!-- Loading -->
+        <div *ngIf="loading" class="flex justify-center items-center py-10">
+            <mat-spinner diameter="25"></mat-spinner>
+            <p class="ml-4 text-lg font-semibold text-sky-600">Loading weather...</p>
+        </div>
+
+        <!-- Weather Card -->
+        <div *ngIf="weather && !loading"
+            class="bg-white/20 backdrop-blur-md rounded-3xl p-6 shadow-lg">
+
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+
+                <!-- Current Weather -->
+                <div>
+
+                    <h2 class="text-3xl font-bold">
+                        {{ weather.city }}
+                    </h2>
+
+                    <p class="text-lg opacity-90">
+                        {{ weather.country }}
+                    </p>
+
+                    <div class="mt-6">
+
+                        <h3 class="text-6xl font-bold">
+                            {{ weather.temperature }}°C
+                        </h3>
+
+                        <p class="text-xl mt-2">
+                            {{ weather.condition }}
+                        </p>
+
+                        <p class="mt-2">
+                            Wind Speed: {{ weather.wind }} km/h
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Illustration -->
+                <div class="text-center">
+
+                    <div class="text-8xl">
+                        ☀️
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Forecast -->
+            <div class="mt-10">
+
+                <h3 class="text-2xl font-bold mb-5">
+                    5-Day Forecast
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+
+                    <div *ngFor="let item of forecast" class="bg-white/20 backdrop-blur-md rounded-2xl p-4 text-center border border-gray-300">
+
+                        <p class="font-semibold">
+                            {{ item.date }}
+                        </p>
+
+                        <div class="text-3xl my-3">
+                            🌤️
+                        </div>
+
+                        <p class="text-lg font-bold">
+                            {{ item.maxTemp }}°C
+                        </p>
+
+                        <p class="text-sm opacity-90">
+                            Min: {{ item.minTemp }}°C
+                        </p>
+
+                        <p class="mt-2 text-sm">
+                            {{ item.condition }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
